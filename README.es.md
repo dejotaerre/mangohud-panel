@@ -7,6 +7,29 @@ versión 0.8.4. Aplicación independiente para Linux; no es un proyecto oficial 
 
 ![MangoHud Panel en inglés](docs/screenshot-en.png)
 
+## Capturas
+
+### Muestra real de Vulkan con vkcube
+
+MangoHud funcionando sobre vkcube. Esta captura muestra solo la ventana de prueba
+con un HUD personalizado con métricas en vivo de GPU/CPU, memoria, gráficos y FPS.
+Los valores pertenecen a esa sesión; no son una prueba de rendimiento ni el perfil
+predeterminado.
+
+![MangoHud real sobre vkcube](docs/preview-vkcube.png)
+
+### Métricas
+
+Selecciona qué métricas mostrar. La vista previa integrada utiliza datos de ejemplo.
+
+![Selección de métricas y vista previa integrada](docs/metrics-en.png)
+
+### Distribución
+
+Ordena los bloques del HUD y ajusta la posición, las columnas y la separación.
+
+![Controles de distribución y orden de los bloques](docs/layout-en.png)
+
 ## Requisitos e instalación
 
 Se necesitan Python 3.10 o posterior y PySide6 (QtCore, QtGui y QtWidgets).
