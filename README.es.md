@@ -16,7 +16,7 @@ con un HUD personalizado con métricas en vivo de GPU/CPU, memoria, gráficos y 
 Los valores pertenecen a esa sesión; no son una prueba de rendimiento ni el perfil
 predeterminado.
 
-![MangoHud real sobre vkcube](docs/preview-vkcube.png)
+![MangoHud real sobre vkcube](docs/vulkan-live-preview.png)
 
 ### Métricas
 

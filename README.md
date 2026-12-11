@@ -15,7 +15,7 @@ MangoHud running over vkcube. This capture shows only the preview window, with
 a customized HUD with live GPU/CPU metrics, memory, graphs and FPS. The displayed
 values belong to that session; they are not a performance benchmark or the default preset.
 
-![Real MangoHud overlay on vkcube](docs/preview-vkcube.png)
+![Real MangoHud overlay on vkcube](docs/vulkan-live-preview.png)
 
 ### Metrics
 
