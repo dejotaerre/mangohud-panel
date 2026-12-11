@@ -18,6 +18,7 @@ from initial_settings import config_home, neutral_settings, initial_settings, de
 BASE = Path(__file__).resolve().parent
 GLOBAL = config_home() / 'MangoHud/MangoHud.conf'
 INITIAL = config_home() / 'mangohud-panel/initial.conf'
+SUGGESTED = BASE / 'suggested.conf'
 PROFILES = GLOBAL.parent / 'profiles'
 # Cada control conserva su opción tal como está hasta que el usuario la modifica.
 SCHEMA = {
@@ -154,6 +155,7 @@ class Editor(QMainWindow):
         files = sorted(GLOBAL.parent.glob('*.conf')) + sorted(PROFILES.glob('*.conf'))
         if GLOBAL in files: files.remove(GLOBAL); files.insert(0,GLOBAL)
         for f in files: self.profiles.addItem(self.profile_label(f), str(f))
+        self.profiles.addItem(tr('Suggested by MangoHud Panel'),str(SUGGESTED))
         bar.addWidget(self.profiles,1)
         for label, slot in [(tr('Save as profile…'),self.save_profile),(tr('Open…'),self.open_file),(tr('Reload'),self.reload),(tr('Initial settings'),self.defaults)]:
             b=self.action_button(label); b.clicked.connect(slot); bar.addWidget(b)
@@ -315,7 +317,7 @@ class Editor(QMainWindow):
         self.loading=True;enabled.setChecked(True);w.setText(value);self.loading=False;self.change(key)
 
     def refresh(self):
-        text=self.text();dirty=self.dirty();self.save_button.setEnabled(dirty or generated_header(text).encode()!=self.original)
+        text=self.text();dirty=self.dirty();self.save_button.setEnabled(self.path==SUGGESTED or dirty or generated_header(text).encode()!=self.original)
         self.sync_order()
         self.setWindowTitle(('● ' if dirty else '')+'MangoHud Panel')
         self.state.setText(tr('Unsaved changes') if dirty else tr('No changes · active configuration unchanged'))
@@ -374,7 +376,7 @@ class Editor(QMainWindow):
                 data=Path(path).read_bytes();text=data.decode('utf-8')
         except (OSError,UnicodeError) as e:QMessageBox.critical(self,tr('Could not open'),str(e));return
         self.path=Path(path);self.original=data;self.loading=True;self.raw.setPlainText(text);self.loading=False
-        self.path_label.setText(str(self.path));self.profiles.blockSignals(True)
+        self.path_label.setText(tr('Built-in profile · Save creates your own copy') if self.path==SUGGESTED else str(self.path));self.profiles.blockSignals(True)
         i=self.profiles.findData(str(self.path))
         if i<0:self.profiles.addItem(self.profile_label(self.path),str(self.path));i=self.profiles.count()-1
         self.profiles.setCurrentIndex(i);self.profiles.blockSignals(False);self.sync()
@@ -412,6 +414,8 @@ class Editor(QMainWindow):
         return text
 
     def save(self):
+        if self.path==SUGGESTED:
+            self.save_profile();return
         if generated_header(self.text()).encode()==self.original:return
         try:self.original,backup=save_config(self.path,self.checked_text(),self.original)
         except (OSError,ValueError,RuntimeError) as e:QMessageBox.warning(self,tr('Could not save'),str(e));return
@@ -423,6 +427,7 @@ class Editor(QMainWindow):
     @staticmethod
     def profile_label(path):
         path=Path(path)
+        if path==SUGGESTED:return tr('Suggested by MangoHud Panel')
         if path==GLOBAL:return 'Global · MangoHud.conf'
         if path.parent==PROFILES:return tr('Profile · ')+path.stem
         return path.name
@@ -452,7 +457,7 @@ class Editor(QMainWindow):
             QMessageBox.warning(self,tr('Check the configuration'),str(error));return
         name,accepted=QInputDialog.getText(self,tr('Save as profile'),
             tr('Profile name (for example: Compact, Full or Competitive):'),
-            text=self.path.stem if self.path.parent==PROFILES else '')
+            text=tr('Suggested') if self.path==SUGGESTED else self.path.stem if self.path.parent==PROFILES else '')
         if not accepted:return
         try:target=profile_path(PROFILES,name)
         except ValueError as error:

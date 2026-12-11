@@ -12,7 +12,7 @@ import subprocess
 import sys
 
 SOURCE = Path(__file__).resolve().parent
-MODULES = ('app.py', 'config_model.py', 'defaults.conf', 'i18n.py',
+MODULES = ('app.py', 'config_model.py', 'defaults.conf', 'suggested.conf', 'i18n.py',
            'initial_settings.py', 'layout_model.py', 'options_084.py',
            'preview.py', 'version.py', 'LICENSE', 'README.md', 'README.es.md')
 

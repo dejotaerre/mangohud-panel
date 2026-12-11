@@ -373,5 +373,8 @@
   "# Delete profile\n\nFile: {0}\n\nStatus: backup prepared.\n": "# Eliminar perfil\n\nArchivo: {0}\n\nEstado: respaldo preparado.\n",
   "\nStatus: profile deleted.\n": "\nEstado: perfil eliminado.\n",
   "Could not prepare initial settings": "No se pudieron preparar los valores iniciales",
-  "Test with": "Verificar"
+  "Test with": "Verificar",
+  "Suggested by MangoHud Panel": "Sugerido por MangoHud Panel",
+  "Built-in profile · Save creates your own copy": "Perfil incluido · Guardar crea tu propia copia",
+  "Suggested": "Sugerido"
 }

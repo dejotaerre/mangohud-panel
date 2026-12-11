@@ -156,6 +156,21 @@ una carpeta `backups` junto a la configuración. Cargar, editar y previsualizar 
 aplica los cambios. La muestra real utiliza una copia temporal con los comandos
 externos, el registro automático y los atajos de subida desactivados.
 
+## Perfil sugerido
+
+Selecciona **Sugerido por MangoHud Panel** en el selector de perfiles para probar
+el diseño incluido: tres columnas, GPU verde, CPU azul, RAM rosa y gráficos de carga
+de GPU/CPU. Este perfil opcional no incluye rutas personales, selección de GPU,
+fuente personalizada, límite de FPS, VSync forzado, lista de aplicaciones excluidas
+ni atajos personalizados. El HUD comienza visible. La disponibilidad de sensores
+sigue dependiendo del equipo.
+
+Seleccionarlo o probarlo no escribe ninguna configuración. **Guardar** pide un nombre
+de perfil y crea tu propia copia; nunca sobrescribe el perfil incluido ni lo aplica
+globalmente de forma automática. Si ya existe un perfil con ese nombre, se pide
+confirmación antes de reemplazarlo. El arranque sigue cargando tu configuración, o
+valores neutrales si no existe ninguna. Tu copia de valores iniciales no cambia.
+
 ## Valores iniciales
 
 En el primer arranque, MHP copia la configuración global actual del usuario a

@@ -150,6 +150,20 @@ automatic logging and upload shortcuts disabled.
 
 Run tests with `QT_QPA_PLATFORM=offscreen python -m unittest discover -v`.
 
+## Suggested profile
+
+Select **Suggested by MangoHud Panel** in the profile selector to try the bundled
+layout: three columns, green GPU, blue CPU, pink RAM and GPU/CPU load graphs.
+This optional preset contains no personal paths, GPU selection, custom font,
+FPS cap, VSync override, application blacklist or custom shortcuts. The HUD starts visible.
+Sensor availability still depends on your hardware.
+
+Selecting or previewing it does not write any configuration. **Save** asks for a
+profile name and creates your own copy; it never overwrites the bundled preset or
+automatically applies it globally. Existing profiles with the same name require
+confirmation before replacement. Startup still loads your configuration, or neutral
+settings if none exists. Your initial snapshot is unchanged.
+
 ## Initial settings
 
 On the first launch, MHP copies the user's current global MangoHud configuration
